@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DoeJá — Doações e Vaquinha</title>
+  <link rel="stylesheet" href="home.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">DOEJá</div>
+
+      <nav class="header-nav">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="#">Campanhas</a></li>
+          <li><a href="#">Depoimentos</a></li>
+          <li><a href="#">Contato</a></li>
+        </ul>
+      </nav>
+
+      <a href="#" id="btn-new-campaign" class="btn-criar">Criar Vaquinha</a>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container main-content">
+    <section class="hero">
+      <div>
+        <h2>Ajude quem precisa. Crie ou contribua para vakinhas rápidas.</h2>
+        <p>Simples, transparente e direto ao ponto — DoeJá conecta quem pode doar a quem precisa.</p>
+      </div>
+      <img src="img/DoeJá.png" alt="Doação" />
+    </section>
+
+    <section class="campaigns">
+      <div class="campaigns-header">
+        <h3>Vaquinhas ativas</h3>
+        <input id="search" placeholder="Pesquisar por título..." />
+      </div>
+      <div id="campaign-list" class="campaign-list"></div>
+      <div id="empty" class="empty-state">Nenhuma vaquinha criada ainda. Crie a primeira!</div>
+    </section>
+  </main>
+
+  <!-- CREATE CAMPAIGN MODAL -->
+  <div id="modal-campaign" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" data-close>&times;</button>
+      <h4>Criar nova vaquinha</h4>
+      <form id="form-campaign">
+        <label>Título<input name="title" required maxlength="80" /></label>
+        <label>Meta (R$)<input name="goal" type="number" min="1" required /></label>
+        <label>Descrição<textarea name="description" rows="4"></textarea></label>
+        <label>Imagem (URL)<input name="image" placeholder="opcional" /></label>
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close>Cancelar</button>
+          <button type="submit" class="btn btn-primary">Criar vakinha</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DONATE MODAL -->
+  <div id="modal-donate" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" data-close>&times;</button>
+      <h4 id="donate-title">Doar para vakinha</h4>
+      <div class="progress-wrap">
+        <div id="donate-progress" class="progress" style="--p:0"></div>
+      </div>
+      <div class="meta" id="donate-meta">R$ 0 arrecadados • Meta R$ 0</div>
+
+      <form id="form-donate">
+        <div class="preset-amounts">
+          <button type="button" class="amount" data-value="10">R$ 10</button>
+          <button type="button" class="amount" data-value="25">R$ 25</button>
+          <button type="button" class="amount" data-value="50">R$ 50</button>
+          <button type="button" class="amount" data-value="100">R$ 100</button>
+        </div>
+        <label>Outro valor (R$)
+          <input type="number" name="custom" min="1" placeholder="Digite um valor">
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close>Cancelar</button>
+          <button type="submit" class="btn btn-primary">Doar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <div class="container">© DoeJá — Todos os direitos reservados</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <script>
+    (function () {
+      const storageKey = 'doeja.campaigns.v1';
+      const listEl = document.getElementById('campaign-list');
+      const emptyEl = document.getElementById('empty');
+      const btnNew = document.getElementById('btn-new-campaign');
+      const modalCampaign = document.getElementById('modal-campaign');
+      const formCampaign = document.getElementById('form-campaign');
+      const modalDonate = document.getElementById('modal-donate');
+      const donateTitle = document.getElementById('donate-title');
+      const donateProgress = document.getElementById('donate-progress');
+      const donateMeta = document.getElementById('donate-meta');
+      const formDonate = document.getElementById('form-donate');
+      const search = document.getElementById('search');
+      let currentCampaign = null;
+
+      function showModal(modal) { modal.setAttribute('aria-hidden', 'false'); modal.classList.add('open'); }
+      function closeModal(modal) { modal.setAttribute('aria-hidden', 'true'); modal.classList.remove('open'); }
+
+      document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', e => {
+        const modal = e.target.closest('.modal');
+        closeModal(modal);
+      }));
+
+      btnNew.addEventListener('click', e => { e.preventDefault(); showModal(modalCampaign); });
+
+      formCampaign.addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(formCampaign);
+        const campaign = {
+          id: Date.now().toString(),
+          title: fd.get('title').trim(),
+          goal: Number(fd.get('goal')) || 0,
+          description: fd.get('description')?.trim() || '',
+          image: fd.get('image')?.trim() || '',
+          createdAt: new Date().toISOString(),
+          raised: 0
+        };
+        const arr = load();
+        arr.unshift(campaign);
+        save(arr);
+        render();
+        closeModal(modalCampaign);
+        formCampaign.reset();
+        toast('Vakinha criada!');
+      });
+
+      function load() { try { return JSON.parse(localStorage.getItem(storageKey)) || [] } catch (e) { return [] } }
+      function save(arr) { localStorage.setItem(storageKey, JSON.stringify(arr)); }
+
+      function render() {
+        const arr = load();
+        const q = search.value.trim().toLowerCase();
+        listEl.innerHTML = '';
+        const filtered = arr.filter(c => c.title.toLowerCase().includes(q));
+        if (filtered.length === 0) { emptyEl.style.display = 'block'; return; } 
+        else { emptyEl.style.display = 'none'; }
+
+        for (const c of filtered) {
+          const percent = Math.min(100, Math.round((c.raised / c.goal) * 100));
+          const card = document.createElement('article');
+          card.className = 'card';
+          card.innerHTML = `
+            <img class="card-img" src="${c.image || 'https://via.placeholder.com/400x220?text=Vakinha'}" alt="${escapeHtml(c.title)}">
+            <div class="card-body">
+              <h4>${escapeHtml(c.title)}</h4>
+              <p class="muted">${escapeHtml(c.description || '')}</p>
+              <div class="progress-wrap">
+                <div class="progress" style="--p:${percent}"></div>
+              </div>
+              <div class="meta">${formatMoney(c.raised)} arrecadados • Meta R$ ${formatMoney(c.goal)}</div>
+              <button class="btn-doar">Doar</button>
+            </div>
+          `;
+          // Botão doar abre o modal
+          card.querySelector('.btn-doar').addEventListener('click', (e) => {
+            e.stopPropagation(); // evita conflito se clicar no card
+            openDonateModal(c);
+          });
+          listEl.appendChild(card);
+        }
+      }
+
+      function openDonateModal(c) {
+        currentCampaign = c;
+        donateTitle.textContent = `Doar para ${c.title}`;
+        const percent = Math.min(100, Math.round((c.raised / c.goal) * 100));
+        donateProgress.style.setProperty('--p', percent);
+        donateMeta.textContent = `${formatMoney(c.raised)} arrecadados • Meta R$ ${formatMoney(c.goal)}`;
+        formDonate.reset();
+        showModal(modalDonate);
+      }
+
+      // Valores pré-definidos
+      formDonate.querySelectorAll('.amount').forEach(btn => {
+        btn.addEventListener('click', () => {
+          formDonate.custom.value = btn.dataset.value;
+        });
+      });
+
+      formDonate.addEventListener('submit', e => {
+        e.preventDefault();
+        if (!currentCampaign) return;
+        const value = Number(formDonate.custom.value);
+        if (!value || value <= 0) return toast('Digite um valor válido.');
+        const arr = load();
+        const idx = arr.findIndex(x => x.id === currentCampaign.id);
+        arr[idx].raised += value;
+        save(arr);
+        render();
+        closeModal(modalDonate);
+        toast(`Obrigado por doar R$ ${formatMoney(value)}!`);
+      });
+
+      function formatMoney(n) { return Number(n).toLocaleString('pt-BR'); }
+      function escapeHtml(s) { return (s + '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'); }
+      function toast(text) {
+        const t = document.getElementById('toast');
+        t.textContent = text;
+        t.classList.add('visible');
+        setTimeout(() => t.classList.remove('visible'), 2500);
+      }
+
+      search.addEventListener('input', render);
+
+      if (!localStorage.getItem(storageKey)) {
+        const sample = [{
+          id:'seed-1', title:'Ajuda para despesas médicas', goal:2000, 
+          description:'Vacinas e exames', 
+          image:'https://images.unsplash.com/photo-1587019151671-8f2a3d1d7b6e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder', 
+          createdAt: new Date().toISOString(), raised: 150
+        }];
+        save(sample);
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

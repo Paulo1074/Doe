@@ -1,0 +1,146 @@
+:root {
+  --cor-primaria: #6C63FF;
+  --cor-secundaria: #00BFA6;
+  --cor-fundo: #f5f7fa;
+  --cor-texto: #222;
+  --cor-branca: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--cor-fundo);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-box {
+  background: var(--cor-branca);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.auth-box h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  color: var(--cor-primaria);
+}
+
+.auth-box p {
+  color: var(--cor-texto);
+  margin-bottom: 1.5rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.3s;
+}
+
+input:focus {
+  border: 1px solid var(--cor-primaria);
+}
+
+.btn {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn.primary {
+  background: var(--cor-primaria);
+  color: var(--cor-branca);
+}
+
+.btn.primary:hover {
+  background: var(--cor-secundaria);
+}
+
+.btn.social {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.btn.google {
+  background: #db4437;
+  color: #fff;
+}
+
+.btn.phone {
+  background: #34a853;
+  color: #fff;
+}
+
+.btn.email {
+  background: #4285f4;
+  color: #fff;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.divider {
+  margin: 1.5rem 0;
+  text-align: center;
+  position: relative;
+  font-size: 14px;
+  color: #777;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: #ddd;
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+.login-link {
+  margin-top: 1.2rem;
+  font-size: 14px;
+  color: #555;
+}
+
+.login-link a {
+  color: var(--cor-primaria);
+  text-decoration: none;
+  font-weight: 600;
+}

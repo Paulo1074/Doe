@@ -1,0 +1,294 @@
+/* ===== Reset Básico ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  color: #333;
+  line-height: 1.6;
+  background: #f5f7fa;
+  font-family: "Orienta", sans-serif;
+}
+
+/* ===== Cabeçalho ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: #ffffff;
+  color: #0066cc;
+  border-bottom: 1px solid #e0e0e0;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header .logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #0066cc;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+header nav ul li a {
+  padding: 10px 15px;
+  display: block;
+  color: #0066cc;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s, transform 0.2s;
+}
+
+header nav ul li a:hover {
+  color: #2563EB;
+  transform: scale(1.05);
+}
+
+/* Botão criar */
+.btn-criar {
+  background: #0066cc;
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-left: 10px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.btn-criar:hover {
+  background: #2563EB;
+  transform: translateY(-2px);
+}
+
+/* ===== Hero ===== */
+.hero {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #6C63FF 0%, #00BFA6 100%);
+  color: #fff;
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  margin-top: 20px;
+  background-color: #fff;
+  color: #6C63FF;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s, color 0.3s;
+}
+
+.btn:hover {
+  background-color: #6C63FF;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* ===== Seções Gerais ===== */
+.section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.section h2 {
+  margin-bottom: 40px;
+  font-size: 2.5rem;
+  color: #333;
+}
+
+/* ===== Como Funciona ===== */
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.step {
+  max-width: 250px;
+  text-align: center;
+  background: #fff;
+  padding: 25px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.3s;
+}
+
+.step:hover {
+  transform: translateY(-5px);
+}
+
+/* ===== Benefícios ===== */
+.benefits {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.benefit {
+  max-width: 250px;
+  text-align: center;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.3s;
+}
+
+.benefit:hover {
+  transform: translateY(-5px);
+}
+
+/* ===== Campanhas ===== */
+.campanha-lista {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.campanha {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  width: 300px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.campanha:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.campanha img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+/* Progressos */
+.progress {
+  background: #eee;
+  border-radius: 5px;
+  height: 10px;
+  margin: 10px 0;
+}
+
+.progress-bar {
+  background: #6C63FF;
+  height: 10px;
+  border-radius: 5px;
+  width: 0;
+  transition: width 1s ease-in-out;
+}
+
+/* Depoimentos */
+.testimonials {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.testimonial {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 300px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.3s;
+}
+
+.testimonial:hover {
+  transform: translateY(-5px);
+}
+
+/* CTA */
+.cta {
+  background: #6C63FF;
+  color: #fff;
+  text-align: center;
+  padding: 80px 20px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.cta h2 {
+  margin-bottom: 20px;
+}
+
+/* Rodapé */
+footer {
+  background: #fff;
+  color: #333;
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+footer a {
+  color: #0066cc;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: #2563EB;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .hero-container {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .steps, .benefits, .campanha-lista, .testimonials {
+    flex-direction: column;
+    align-items: center;
+  }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Criar Conta - DoeJá</title>
+  <link rel="stylesheet" href="cadastro.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+  <div class="auth-container">
+    <div class="auth-box">
+      <h1>Crie sua conta</h1>
+      <p>Entre para doar ou criar sua campanha</p>
+
+      <!-- Botão de login com Google -->
+      <div id="googleSignInBtn"></div>
+      <button class="btn social phone" onclick="showPhoneLogin()">Entrar com Celular</button>
+      <button class="btn social email" onclick="showEmailLogin()">Entrar com E-mail</button>
+
+      <div class="divider">ou</div>
+
+      <!-- Formulário tradicional -->
+      <form action="/cadastro" method="POST" id="cadastroForm">
+        <input type="text" name="nome" placeholder="Nome completo" required>
+        <input type="email" name="email" placeholder="E-mail" required>
+        <input type="password" name="senha" placeholder="Senha" required>
+        <button type="submit" class="btn primary">Criar Conta</button>
+      </form>
+
+      <p class="login-link">Já tem conta? <a href="#">Entrar</a></p>
+    </div>
+  </div>
+
+  
+
+  <script>
+    // Inicializar Google Identity Services
+    function initializeGoogleLogin() {
+      google.accounts.id.initialize({
+        client_id: "766584211642-nidiq63qi68q8kefdqu9n2c18epo0pf1.apps.googleusercontent.com",
+        callback: handleCredentialResponse,
+        auto_select: false,
+      });
+
+      // Renderiza o botão oficial do Google
+      google.accounts.id.renderButton(
+        document.getElementById("googleSignInBtn"),
+        {
+          theme: "outline",
+          size: "large",
+          text: "signin_with",
+          shape: "rectangular"
+        }
+      );
+
+      // Mostra o prompt automático (opcional)
+      google.accounts.id.prompt();
+    }
+
+    // Função chamada após login do Google
+    function handleCredentialResponse(response) {
+      showLoading(true);
+      console.log("Token recebido do Google:", response.credential);
+
+      fetch('/auth/google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: response.credential })
+      })
+      .then(res => res.json())
+      .then(data => {
+        showLoading(false);
+        if (data.success) {
+          localStorage.setItem('authToken', data.token || '');
+          window.location.href = data.redirectUrl || '/dashboard';
+        } else {
+          alert("Erro no login: " + (data.error || "desconhecido"));
+        }
+      })
+      .catch(error => {
+        showLoading(false);
+        console.error(error);
+        alert("Erro interno do servidor. Tente novamente.");
+      });
+    }
+
+    // Mostra/oculta overlay de loading
+    function showLoading(show) {
+      document.getElementById('loadingOverlay').style.display = show ? 'flex' : 'none';
+    }
+
+    // Login com celular (placeholder)
+    function showPhoneLogin() { alert('Login com celular será implementado em breve!'); }
+
+    // Login com email (placeholder)
+    function showEmailLogin() { alert('Login com e-mail será implementado em breve!'); }
+
+    // Envio do formulário tradicional
+    document.getElementById('cadastroForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      showLoading(true);
+
+      fetch('/cadastro', {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.json())
+      .then(data => {
+        showLoading(false);
+        if (data.success) {
+          alert('Conta criada com sucesso!');
+          window.location.href = data.redirectUrl || '/dashboard';
+        } else {
+          alert('Erro: ' + (data.error || 'Erro ao criar conta'));
+        }
+      })
+      .catch(err => {
+        showLoading(false);
+        console.error(err);
+        alert('Erro interno do servidor');
+      });
+    });
+
+    // Adiciona CSS para animação do loading
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Inicializa o login do Google ao carregar a página
+    window.onload = initializeGoogleLogin;
+  </script>
+</body>
+</html>

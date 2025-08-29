@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil do Usuário - DoeJá</title>
+  <link rel="stylesheet" href="perfil.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="logo">DOEJá</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="home.html">Campanhas</a></li>
+        <li><a href="#">Meu Perfil</a></li>
+        <li><a href="#">Sair</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="profile-container">
+    <section class="user-info">
+      <img src="https://via.placeholder.com/120" alt="Foto do usuário" class="user-photo">
+      <h1>João da Silva</h1>
+      <div class="stats">
+        <div class="stat">
+          <h3>3</h3>
+          <p>Campanhas Criadas</p>
+        </div>
+        <div class="stat">
+          <h3>R$ 2.350</h3>
+          <p>Total Doado</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="user-campaigns">
+      <h2>Minhas Campanhas</h2>
+      <div class="campaign-list">
+        <div class="campaign-card">
+          <img src="https://images.unsplash.com/photo-1603570419875-7aa2c07aa5eb?auto=format&fit=crop&w=800&q=80" alt="Campanha 1">
+          <div class="campaign-info">
+            <h3>Ajuda para João</h3>
+            <p>Meta: R$ 5.000</p>
+            <p>Arrecadado: R$ 3.200</p>
+            <div class="progress">
+              <div class="progress-bar" style="width: 64%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="campaign-card">
+          <img src="https://images.unsplash.com/photo-1603570419875-7aa2c07aa5eb?auto=format&fit=crop&w=800&q=80" alt="Campanha 2">
+          <div class="campaign-info">
+            <h3>Cesta Básica</h3>
+            <p>Meta: R$ 2.000</p>
+            <p>Arrecadado: R$ 1.150</p>
+            <div class="progress">
+              <div class="progress-bar" style="width: 57%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="donation-history">
+      <h2>Histórico de Doações</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Campanha</th>
+            <th>Valor</th>
+            <th>Data</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Ajuda para João</td>
+            <td>R$ 100</td>
+            <td>20/08/2025</td>
+          </tr>
+          <tr>
+            <td>Cesta Básica</td>
+            <td>R$ 50</td>
+            <td>22/08/2025</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
