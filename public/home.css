@@ -75,6 +75,43 @@ header {
   margin: 0 auto;
   position: relative;
 }
+/* Menu de navegação header-nav */
+.header-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Links do menu */
+.header-nav ul li a {
+  padding: 10px 15px;
+  display: block;
+  color: #0066cc;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s, transform 0.2s;
+}
+
+/* Linha animada embaixo do link */
+.header-nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px; /* grossura da linha */
+  background-color: #0066cc;
+  transition: width 0.3s ease;
+}
+
+/* Linha aparece no hover */
+.header-nav ul li a:hover::after {
+  width: 100%;
+}
+
 
 /* Logo à esquerda */
 .logo {

@@ -24,6 +24,7 @@ body {
 .auth-container {
   width: 100%;
   max-width: 400px;
+  padding: 1rem;
 }
 
 .auth-box {
@@ -64,15 +65,23 @@ input:focus {
   border: 1px solid var(--cor-primaria);
 }
 
+/* Botões gerais */
 .btn {
-  padding: 12px;
+  padding: 12px 20px;
   border-radius: 8px;
   border: none;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
+  display: flex;                
+  align-items: center;
+  justify-content: center;
+  gap: 12px;                    
+  width: 100%;                  
+  text-decoration: none;
 }
 
+/* Botão primário */
 .btn.primary {
   background: var(--cor-primaria);
   color: var(--cor-branca);
@@ -82,31 +91,85 @@ input:focus {
   background: var(--cor-secundaria);
 }
 
+/* Botões sociais com espaçamento */
 .btn.social {
+  margin-bottom: 12px; /* espaço entre botões */
+}
+
+/* Botão Google */
+.btn.social.google {
+  display: flex;                
+  align-items: center;
+  justify-content: center;      /* centraliza o texto */
+  position: relative;           /* necessário para posicionamento do ícone */
+  background-color: #fff;
+  color: #444;
+  border: 1px solid #ddd;
+  border-radius: 8px;
   width: 100%;
-  margin-bottom: 10px;
+  padding: 10px 20px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.btn.google {
-  background: #db4437;
-  color: #fff;
+/* Logo dentro do botão */
+.btn.social.google img.icon {
+  position: absolute;           /* fixa à esquerda */
+  left: 12px;                   /* distância da borda esquerda */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;                  /* tamanho da logo */
+  height: 20px;
 }
 
-.btn.phone {
-  background: #34a853;
-  color: #fff;
+/* Hover */
+.btn.social.google:hover {
+  background-color: #f1f1f1;
 }
 
-.btn.email {
+
+/* Botão Email */
+/* Botão Email */
+.btn.social.email {
   background: #4285f4;
   color: #fff;
+  position: relative;           /* necessário para o ícone */
+  display: flex;
+  align-items: center;
+  justify-content: center;      /* centraliza o texto */
+  gap: 12px;
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.btn:hover {
+.btn.social.email img.icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;   /* tamanho do ícone */
+  height: 29px;
+}
+
+.btn.social.email:hover {
   opacity: 0.9;
-  transform: translateY(-2px);
 }
 
+/* Espaçamento entre botões sociais */
+.btn.social + .btn.social {
+  margin-top: 12px;
+}
+
+/* Hover geral */
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Divisor */
 .divider {
   margin: 1.5rem 0;
   text-align: center;
@@ -133,6 +196,7 @@ input:focus {
   right: 0;
 }
 
+/* Link de login */
 .login-link {
   margin-top: 1.2rem;
   font-size: 14px;
@@ -143,4 +207,20 @@ input:focus {
   color: var(--cor-primaria);
   text-decoration: none;
   font-weight: 600;
+}
+
+/* Responsivo para celular */
+@media (max-width: 480px) {
+  .auth-box {
+    padding: 1.5rem;
+  }
+
+  .btn {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .auth-box h1 {
+    font-size: 1.6rem;
+  }
 }

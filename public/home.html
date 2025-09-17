@@ -18,9 +18,10 @@
       <nav class="header-nav">
         <ul>
           <li><a href="index.html">Início</a></li>
-          <li><a href="#">Campanhas</a></li>
+          <li><a href="#">Campanhas</a></li>,
           <li><a href="#">Depoimentos</a></li>
           <li><a href="#">Contato</a></li>
+          <li><a href="perfil.html"></a></li> <!-- Aqui aparece o nome do usuário -->
         </ul>
       </nav>
 
@@ -32,7 +33,7 @@
   <main class="container main-content">
     <section class="hero">
       <div>
-        <h2>Ajude quem precisa. Crie ou contribua para vakinhas rápidas.</h2>
+        <h2>Ajude quem precisa. Crie ou contribua para vaquinhas rápidas.</h2>
         <p>Simples, transparente e direto ao ponto — DoeJá conecta quem pode doar a quem precisa.</p>
       </div>
       <img src="img/DoeJá.png" alt="Doação" />
@@ -97,10 +98,12 @@
   <!-- TOAST -->
   <div id="toast" class="toast" aria-hidden="true"></div>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container">© DoeJá — Todos os direitos reservados</div>
   </footer>
 
+  <!-- SCRIPTS -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
   <script>
     (function () {
@@ -176,9 +179,8 @@
               <button class="btn-doar">Doar</button>
             </div>
           `;
-          // Botão doar abre o modal
-          card.querySelector('.btn-doar').addEventListener('click', (e) => {
-            e.stopPropagation(); // evita conflito se clicar no card
+          card.querySelector('.btn-doar').addEventListener('click', e => {
+            e.stopPropagation();
             openDonateModal(c);
           });
           listEl.appendChild(card);
@@ -195,7 +197,6 @@
         showModal(modalDonate);
       }
 
-      // Valores pré-definidos
       formDonate.querySelectorAll('.amount').forEach(btn => {
         btn.addEventListener('click', () => {
           formDonate.custom.value = btn.dataset.value;
@@ -238,6 +239,15 @@
       }
 
       render();
+
+      // --- Exibir nome do usuário logado ---
+      fetch('/api/user')
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById('user-name').textContent = `Olá, ${data.name}`;
+        })
+        .catch(err => console.error(err));
+
     })();
   </script>
 </body>
