@@ -24,7 +24,10 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 header .logo {
@@ -37,35 +40,78 @@ header nav ul {
   display: flex;
   list-style: none;
   gap: 1.5rem;
+  flex-wrap: wrap;
 }
 
 header nav ul li a {
+  position: relative;
   text-decoration: none;
   color: var(--cor-texto);
   font-weight: 500;
+  padding-bottom: 4px;
+  /* espaço para a linha */
+  transition: color 1s;
+}
+
+header nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--cor-primaria);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 1s ease;
+}
+
+header nav ul li a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+header nav ul li a:hover {
+  color: var(--cor-primaria);
+}
+
+
+header nav ul li a.logout {
+  color: var(--cor-secundaria);
+  font-weight: 600;
+  border: 1px solid var(--cor-secundaria);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  transition: 0.3s;
+}
+
+header nav ul li a.logout:hover {
+  background: var(--cor-secundaria);
+  color: var(--cor-branca);
 }
 
 .profile-container {
-  max-width: 1000px;
-  margin: 2rem auto;
+  max-width: 1100px;
+  margin: 2.5rem auto;
   padding: 0 1rem;
 }
 
 .user-info {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 3rem;
 }
 
 .user-photo {
   border-radius: 50%;
-  width: 120px;
-  height: 120px;
+  width: 130px;
+  height: 130px;
   object-fit: cover;
   margin-bottom: 1rem;
+  border: 4px solid var(--cor-secundaria);
 }
 
 .user-info h1 {
-  font-size: 1.8rem;
+  font-size: 2rem;
   margin-bottom: 0.5rem;
   color: var(--cor-primaria);
 }
@@ -73,87 +119,127 @@ header nav ul li a {
 .stats {
   display: flex;
   justify-content: center;
-  gap: 2rem;
-  margin-top: 1rem;
+  gap: 3rem;
+  margin-top: 1.5rem;
 }
 
 .stat h3 {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   color: var(--cor-secundaria);
 }
 
 .stat p {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: #555;
 }
 
 .user-campaigns,
 .donation-history {
   background: var(--cor-branca);
-  padding: 1.5rem;
-  border-radius: 12px;
-  margin-bottom: 2rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-}
-
-.user-campaigns h2,
-.donation-history h2 {
-  margin-bottom: 1rem;
-  color: var(--cor-primaria);
-}
-
-.campaign-list {
+  padding: 2rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  border-radius: 16px;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s;
+}
+
+.user-campaigns:hover,
+.donation-history:hover {
+  transform: translateY(-4px);
+}
+
+.user-campaigns h1,
+.donation-history h1 {
+  margin-bottom: 1.5rem;
+  color: var(--cor-primaria);
+  font-size: 1.6rem;
+}
+
+.donation-history button {
+  background: var(--cor-secundaria);
+  color: var(--cor-branca);
+  margin-bottom: 2rem;
+  text-align: right;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+  align-self: flex-end;
+  /* joga o botão pra direita */
+}
+.button-wrapper {
+  text-align: right; /* agora sim o botão vai pra direita */
+}
+.donation-history button:hover {
+  background: #009e8f;
+}
+
+
+.campaign-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
 }
 
 .campaign-card {
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
   background: #f9f9f9;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.campaign-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
 }
 
 .campaign-card img {
-  width: 150px;
-  height: 100%;
+  width: 100%;
+  height: 180px;
   object-fit: cover;
 }
 
 .campaign-info {
-  padding: 0.8rem;
+  padding: 1rem;
 }
 
 .campaign-info h3 {
-  margin-bottom: 0.3rem;
-  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+  font-size: 1.2rem;
   color: var(--cor-primaria);
 }
 
 .progress {
   width: 100%;
   background: #ddd;
-  height: 8px;
-  border-radius: 8px;
+  height: 10px;
+  border-radius: 10px;
   overflow: hidden;
-  margin: 0.5rem 0;
+  margin: 0.7rem 0;
 }
 
 .progress-bar {
   height: 100%;
   background: var(--cor-secundaria);
+  transition: width 0.5s ease;
 }
 
 .donation-history table {
   width: 100%;
   border-collapse: collapse;
+  font-size: 0.95rem;
 }
 
-.donation-history th, .donation-history td {
-  padding: 0.8rem;
+.donation-history th,
+.donation-history td {
+  padding: 0.9rem;
   text-align: left;
   border-bottom: 1px solid #eee;
 }
@@ -161,4 +247,8 @@ header nav ul li a {
 .donation-history th {
   background: #f0f0f0;
   color: var(--cor-primaria);
+}
+
+.donation-history tr:hover {
+  background: #f0f8ff;
 }
