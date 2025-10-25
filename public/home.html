@@ -106,8 +106,6 @@
           <input type="number" name="custom" min="1" placeholder="Digite um valor">
         </label>
         <div class="modal-actions">
-          <button type="button" class="btn" data-close>Cancelar</button>
-          <button type="submit" class="btn btn-primary">Doar</button>
         </div>
       </form>
     </div>
@@ -123,156 +121,175 @@
 
   <!-- Scripts -->
   <script>
-(function () {
-  const storageKey = 'doeja.campaigns.v1';
-  const listEl = document.getElementById('campaign-list');
-  const emptyEl = document.getElementById('empty');
-  const btnNew = document.getElementById('btn-new-campaign');
-  const modalCampaign = document.getElementById('modal-campaign');
-  const formCampaign = document.getElementById('form-campaign');
-  const modalDonate = document.getElementById('modal-donate');
-  const donateTitle = document.getElementById('donate-title');
-  const donateProgress = document.getElementById('donate-progress');
-  const donateMeta = document.getElementById('donate-meta');
-  const formDonate = document.getElementById('form-donate');
-  const search = document.getElementById('search');
+    (function () {
+      const storageKey = 'doeja.campaigns.v1';
+      const listEl = document.getElementById('campaign-list');
+      const emptyEl = document.getElementById('empty');
+      const btnNew = document.getElementById('btn-new-campaign');
+      const modalCampaign = document.getElementById('modal-campaign');
+      const formCampaign = document.getElementById('form-campaign');
+      const modalDonate = document.getElementById('modal-donate');
+      const donateTitle = document.getElementById('donate-title');
+      const donateProgress = document.getElementById('donate-progress');
+      const donateMeta = document.getElementById('donate-meta');
+      const formDonate = document.getElementById('form-donate');
+      const search = document.getElementById('search');
 
-  const hamburger = document.getElementById('hamburger');
-  const userMenu = document.getElementById('user-menu');
+      const hamburger = document.getElementById('hamburger');
+      const userMenu = document.getElementById('user-menu');
 
-  // --- Menu hambúrguer ---
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    userMenu.classList.toggle('open');
-  });
-
-  // --- Abrir modal criar vaquinha ---
-  btnNew.addEventListener('click', e => {
-    e.preventDefault();
-    modalCampaign.setAttribute('aria-hidden', 'false');
-    modalCampaign.classList.add('open');
-  });
-
-  // --- Fechar modal ---
-  modalCampaign.querySelectorAll('[data-close]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      modalCampaign.setAttribute('aria-hidden', 'true');
-      modalCampaign.classList.remove('open');
-    });
-  });
-
-  // --- Nome do usuário ---
-  fetch('/api/user')
-    .then(res => res.json())
-    .then(data => {
-      const userNameEl = document.getElementById('user-name');
-      if (userNameEl) userNameEl.textContent = `Olá, ${data.name}`;
-    })
-    .catch(() => {});
-
-  // --- Funções de campanha ---
-  function load() { 
-    try { return JSON.parse(localStorage.getItem(storageKey)) || [] } 
-    catch { return [] } 
-  }
-  function save(arr) { localStorage.setItem(storageKey, JSON.stringify(arr)); }
-  function formatMoney(n) { return Number(n).toLocaleString('pt-BR'); }
-  function escapeHtml(s) { return (s + '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'); }
-  function toast(text) {
-    const t = document.getElementById('toast');
-    t.textContent = text;
-    t.classList.add('visible');
-    setTimeout(() => t.classList.remove('visible'), 2500);
-  }
-
-  // --- Renderizar vaquinhas ---
-  function render() {
-    const arr = load();
-    const q = search.value.trim().toLowerCase();
-    listEl.innerHTML = '';
-    const filtered = arr.filter(c => c.title.toLowerCase().includes(q));
-    if (filtered.length === 0) {
-      emptyEl.style.display = 'block';
-      return;
-    } else { emptyEl.style.display = 'none'; }
-
-    for (const c of filtered) {
-      const percent = Math.min(100, Math.round((c.raised / c.goal) * 100));
-      const card = document.createElement('article');
-      card.className = 'card';
-      card.innerHTML = `
-        <img class="card-img" src="${c.image || '/img/placeholder.png'}" alt="${escapeHtml(c.title)}">
-        <div class="card-body">
-          <h4>${escapeHtml(c.title)}</h4>
-          <p class="muted">${escapeHtml(c.description || '')}</p>
-          <div class="progress-wrap">
-            <div class="progress" style="--p:${percent}"></div>
-          </div>
-          <div class="meta">${formatMoney(c.raised)} arrecadados • Meta R$ ${formatMoney(c.goal)}</div>
-          <button class="btn-doar">Doar</button>
-        </div>
-      `;
-      card.querySelector('.btn-doar').addEventListener('click', e => {
-        e.stopPropagation();
-        openDonateModal(c);
+      // --- Menu hambúrguer ---
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        userMenu.classList.toggle('open');
       });
-      listEl.appendChild(card);
-    }
-  }
 
-  // --- Abrir modal de doação ---
-  function openDonateModal(c) {
-    donateTitle.textContent = `Doar para ${c.title}`;
-    const percent = Math.min(100, Math.round((c.raised / c.goal) * 100));
-    donateProgress.style.setProperty('--p', percent);
-    donateMeta.textContent = `${formatMoney(c.raised)} arrecadados • Meta R$ ${formatMoney(c.goal)}`;
-    formDonate.reset();
-    modalDonate.setAttribute('aria-hidden', 'false');
-    modalDonate.classList.add('open');
-  }
+      // --- Abrir modal criar vaquinha ---
+      btnNew.addEventListener('click', e => {
+        e.preventDefault();
+        modalCampaign.setAttribute('aria-hidden', 'false');
+        modalCampaign.classList.add('open');
+      });
 
-  // --- Criar nova vaquinha ---
-  formCampaign.addEventListener('submit', e => {
-    e.preventDefault();
-    const fd = new FormData(formCampaign);
-    const campaign = {
-      id: Date.now().toString(),
-      title: fd.get('title').trim(),
-      goal: Number(fd.get('goal')) || 0,
-      description: fd.get('description')?.trim() || '',
-      image: fd.get('image')?.trim() || '',
-      createdAt: new Date().toISOString(),
-      raised: 0
-    };
-    const arr = load();
-    arr.unshift(campaign);
-    save(arr);
-    render();
-    modalCampaign.setAttribute('aria-hidden', 'true');
-    modalCampaign.classList.remove('open');
-    formCampaign.reset();
-    toast('Vaquinha criada!');
-  });
+      // --- Fechar modal ---
+      modalCampaign.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          modalCampaign.setAttribute('aria-hidden', 'true');
+          modalCampaign.classList.remove('open');
+        });
+      });
 
-  // --- Inicializa storage com exemplo se vazio ---
-  if (!localStorage.getItem(storageKey)) {
-    save([{
-      id: 'seed-1',
-      title: 'Ajuda para despesas médicas',
-      goal: 2000,
-      description: 'Vacinas e exames',
-      image: '/img/sample.png',
-      createdAt: new Date().toISOString(),
-      raised: 150
-    }]);
-  }
+      // --- Nome do usuário ---
+      fetch('/api/user')
+        .then(res => res.json())
+        .then(data => {
+          const userNameEl = document.getElementById('user-name');
+          if (userNameEl) userNameEl.textContent = `Olá, ${data.name}`;
+        })
+        .catch(() => { });
 
-  // --- Eventos ---
-  search.addEventListener('input', render);
+      // --- Funções de campanha ---
+      function load() {
+        try { return JSON.parse(localStorage.getItem(storageKey)) || [] }
+        catch { return [] }
+      }
+      function save(arr) { localStorage.setItem(storageKey, JSON.stringify(arr)); }
+      function formatMoney(n) { return Number(n).toLocaleString('pt-BR'); }
+      function escapeHtml(s) { return (s + '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'); }
+      function toast(text) {
+        const t = document.getElementById('toast');
+        t.textContent = text;
+        t.classList.add('visible');
+        setTimeout(() => t.classList.remove('visible'), 2500);
+      }
 
-  render();
-})();
-</script>
+      // --- Renderizar vaquinhas ---
+      function render() {
+        const arr = load(); // Carrega as campanhas
+        const q = search.value.trim().toLowerCase(); // Texto de busca
+        listEl.innerHTML = ''; // Limpa a lista
+
+        const filtered = arr.filter(c => c.title && c.title.toLowerCase().includes(q));
+
+        if (filtered.length === 0) {
+          emptyEl.style.display = 'block';
+          return;
+        } else {
+          emptyEl.style.display = 'none';
+        }
+
+        for (const c of filtered) {
+          const goal = Number(c.goal) || 0;
+          const raised = Number(c.raised) || 0;
+          const percent = goal > 0 ? Math.min(100, Math.round((raised / goal) * 100)) : 0;
+
+          const card = document.createElement('article');
+          card.className = 'card';
+
+          // 🟢 Aqui o src não usa escapeHtml — só usamos no texto
+          const imageSrc = c.image && c.image.trim() !== '' ? c.image : '/img/placeholder.png';
+
+          card.innerHTML = `
+      <img class="card-img" src="${imageSrc}" alt="${escapeHtml(c.title)}">
+      <div class="card-body">
+        <h4>${escapeHtml(c.title)}</h4>
+        <p class="muted">${escapeHtml(c.description || '')}</p>
+        <div class="progress-wrap">
+          <div class="progress" style="--p:${percent}%"></div>
+        </div>
+        <div class="meta">
+          ${formatMoney(raised)} arrecadados • Meta R$ ${formatMoney(goal)}
+        </div>
+        <button class="btn-doar">Doar</button>
+      </div>
+    `;
+
+          // 🔹 Botão "Doar" leva para pix.html
+          const btnDoar = card.querySelector('.btn-doar');
+          btnDoar.addEventListener('click', (e) => {
+            e.stopPropagation();
+            window.location.href = `pix.html?id=${encodeURIComponent(c.id)}`;
+          });
+
+          listEl.appendChild(card);
+        }
+      }
+
+
+      // --- Abrir modal de doação ---
+      function openDonateModal(c) {
+        donateTitle.textContent = `Doar para ${c.title}`;
+        const percent = Math.min(100, Math.round((c.raised / c.goal) * 100));
+        donateProgress.style.setProperty('--p', percent);
+        donateMeta.textContent = `${formatMoney(c.raised)} arrecadados • Meta R$ ${formatMoney(c.goal)}`;
+        formDonate.reset();
+        modalDonate.setAttribute('aria-hidden', 'false');
+        modalDonate.classList.add('open');
+      }
+
+      // --- Criar nova vaquinha ---
+      formCampaign.addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(formCampaign);
+        const campaign = {
+          id: Date.now().toString(),
+          title: fd.get('title').trim(),
+          goal: Number(fd.get('goal')) || 0,
+          description: fd.get('description')?.trim() || '',
+          image: fd.get('image')?.trim() || '',
+          createdAt: new Date().toISOString(),
+          raised: 0
+        };
+        const arr = load();
+        arr.unshift(campaign);
+        save(arr);
+        render();
+        modalCampaign.setAttribute('aria-hidden', 'true');
+        modalCampaign.classList.remove('open');
+        formCampaign.reset();
+        toast('Vaquinha criada!');
+      });
+
+      // --- Inicializa storage com exemplo se vazio ---
+      if (!localStorage.getItem(storageKey)) {
+        save([{
+          id: 'seed-1',
+          title: 'Ajuda para despesas médicas',
+          goal: 2000,
+          description: 'Vacinas e exames',
+          image: '/img/sample.png',
+          createdAt: new Date().toISOString(),
+          raised: 150
+        }]);
+      }
+
+      // --- Eventos ---
+      search.addEventListener('input', render);
+
+      render();
+    })();
+  </script>
 
 </body>
+
 </html>
